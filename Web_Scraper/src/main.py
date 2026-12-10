@@ -14,4 +14,4 @@ def display_summary(url):
     summary = summerize(url)
     print(summary)
 
-display_summary("https://edwarddonner.com")
+display_summary("https://en.wikipedia.org/wiki/Tree_swallow")
