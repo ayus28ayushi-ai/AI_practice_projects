@@ -14,7 +14,7 @@ A small Python project that scrapes the text content of a website and uses a loc
 1. Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/ayus28ayushi-ai/AI_practice_projects.git
 cd Web_Scraper
 ```
 
