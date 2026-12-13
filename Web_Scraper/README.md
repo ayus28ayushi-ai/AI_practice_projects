@@ -49,4 +49,5 @@ This is a basic project built while learning web scraping and working with local
 
 ---
 ***Author:*** Ayushi Singh
+
 ***GitHub profile:*** https://github.com/ayus28ayushi-ai
