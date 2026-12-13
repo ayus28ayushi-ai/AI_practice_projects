@@ -1,0 +1,17 @@
+[project]
+name = "multi-model-conversation"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Ayushi Singh", email = "ayu.s28.ayushi@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "ipython>=9.19.1",
+    "openai>=3.68.0",
+    "python-dotenv>=1.2.4",
+]
+ 
+ [tool.uv]
+package = false
