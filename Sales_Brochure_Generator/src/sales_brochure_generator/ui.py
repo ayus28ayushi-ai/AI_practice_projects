@@ -7,13 +7,15 @@ def stream_model(company_name, url, model):
         yield from stream_brochure(company_name, url, "phi3")
     elif model == "llama3.2":
         yield from stream_brochure(company_name, url, "llama3.2")
+    elif model == "qwen2.5:0.5b":
+            yield from stream_brochure(company_name, url, "qwen2.5:0.5b")
     else:
         raise ValueError("Unknown Model")
 
 message_input = gr.Textbox(label="Enter company:", info="Enter your company name here")
 url = gr.Textbox(label="URL", info="Enter url")
 message_output=gr.Markdown(label="Response:")
-models=gr.Dropdown(["phi3", "llama3.2"], label="Select model", value="phi3")
+models=gr.Dropdown(["phi3", "llama3.2", "qwen2.5:0.5b"], label="Select model", value="phi3")
 
 ui = gr.Interface(
     fn=stream_model,
