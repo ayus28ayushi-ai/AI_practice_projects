@@ -1,24 +1,26 @@
-
 # Sales Brochure Generator
 
-A Python project that scrapes a company's website, uses a locally running LLM through Ollama to identify relevant pages, and generates a short company brochure in Markdown.
+A Python project that scrapes a company's website, uses locally running LLMs through Ollama to identify relevant pages, and generates a short company brochure in Markdown.
 
 ## How It Works
 
 1. **Scrape the Website:** `requests` downloads the landing page and `BeautifulSoup` extracts its text and links.
-2. **Select Relevant Links:** Llama 3.2, running locally through Ollama, chooses pages that may contain useful company information, such as About, Careers, and product pages.
+2. **Select Relevant Links:** The selected LLM chooses pages that may contain useful company information, such as About, Careers, and product pages.
 3. **Collect Page Content:** The scraper fetches the selected pages and combines their text.
 4. **Generate the Brochure:** The model uses the collected content and brochure system prompt to write a Markdown brochure.
-5. **Stream and Save:** The response is streamed to the terminal and saved as a `.md` file.
+5. **Stream and Save:** The response is streamed through the Gradio interface and saved as a `.md` file.
 
 ## Tech Stack
 
 - Python
 - Ollama
+- Phi-3
 - Llama 3.2
+- Qwen 2.5 (0.5B)
 - OpenAI Python SDK
 - BeautifulSoup4
 - Requests
+- Gradio
 - uv
 
 ## Requirements
@@ -26,7 +28,7 @@ A Python project that scrapes a company's website, uses a locally running LLM th
 - Python installed
 - uv package manager
 - Ollama installed and running
-- Llama 3.2 model downloaded
+- At least one supported Ollama model downloaded
 
 ## Setup
 
@@ -43,16 +45,13 @@ cd Sales_Brochure_Generator
 uv sync
 ```
 
-Alternatively, install dependencies using:
+
+### 3. Download the Ollama models
 
 ```bash
-uv add openai requests beautifulsoup4 ipython
-```
-
-### 3. Download the Ollama model
-
-```bash
+ollama pull phi3
 ollama pull llama3.2
+ollama pull qwen2.5:0.5b
 ```
 
 Make sure Ollama is running:
@@ -70,16 +69,12 @@ The project connects to Ollama through its OpenAI-compatible API at:
 From the project root, execute:
 
 ```bash
-uv run python src/sales_brochure_generator/main.py
+uv run python src/sales_brochure_generator/ui.py
 ```
 
-The current example generates a brochure for Hugging Face.
+This launches the Gradio interface in your browser.
 
-To generate a brochure for another company, change the function call at the bottom of `main.py`:
-
-```python
-stream_brochure("Company Name", "https://company-website.com")
-```
+Enter the company name, website URL, and select one of the three available models to generate a brochure.
 
 ## Output
 
@@ -88,10 +83,10 @@ The generated brochure is automatically saved as a Markdown file in the project 
 Example:
 
 ```text
-huggingface_brochure.md
+hugging_face_brochure.md
 ```
 
-You can open the generated file in VS Code or any Markdown viewer.
+You can open it in VS Code or any Markdown viewer.
 
 ## Project Structure
 
@@ -100,9 +95,11 @@ Sales_Brochure_Generator/
 │
 ├── src/
 │   └── sales_brochure_generator/
-│       ├── main.py
+│       ├── hugging_face_brochure.md
+│       ├── models.py
 │       ├── prompts.py
-│       └── scraper.py
+│       ├── scraper.py
+│       └── ui.py
 │
 ├── pyproject.toml
 ├── uv.lock
@@ -113,12 +110,11 @@ Sales_Brochure_Generator/
 ## Notes and Limitations
 
 - Some websites may block automated requests or be inaccessible.
-- Failed website requests should be handled gracefully.
-- LLM-generated information may contain inaccuracies. Verify statistics, partnerships, customer references, and other claims before publishing.
 - The current implementation relies on website text and does not guarantee that every relevant page will be discovered.
+- LLM-generated information may contain inaccuracies. Verify statistics, partnerships, customer references, and other claims before publishing.
 
 ---
 
-***Author:*** Ayushi Singh
+**Author:** Ayushi Singh
 
-***GitHub profile:*** https://github.com/ayus28ayushi-ai
+**GitHub profile:** https://github.com/ayus28ayushi-ai
