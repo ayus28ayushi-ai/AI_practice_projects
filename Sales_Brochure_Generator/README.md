@@ -2,6 +2,7 @@
 
 A Python project that scrapes a company's website, uses locally running LLMs through Ollama to identify relevant pages, and generates a short company brochure in Markdown.
 
+---
 
 ![Sales Brochure Generator Interface](src/sales_brochure_generator/image.png)
 
