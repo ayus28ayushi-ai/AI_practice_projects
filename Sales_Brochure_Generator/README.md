@@ -2,6 +2,11 @@
 
 A Python project that scrapes a company's website, uses locally running LLMs through Ollama to identify relevant pages, and generates a short company brochure in Markdown.
 
+
+![Sales Brochure Generator Interface](src/sales_brochure_generator/image.png)
+
+---
+
 ## How It Works
 
 1. **Scrape the Website:** `requests` downloads the landing page and `BeautifulSoup` extracts its text and links.
@@ -95,6 +100,7 @@ Sales_Brochure_Generator/
 │
 ├── src/
 │   └── sales_brochure_generator/
+│       ├── image.png
 │       ├── hugging_face_brochure.md
 │       ├── models.py
 │       ├── prompts.py
