@@ -3,7 +3,6 @@ from scraper import fetch_website_contents, fetch_website_links
 from prompts import link_system_prompts, brochure_system_prompt
 import json
 import requests
-from IPython.display import display, Markdown, update_display
 
 OLLAMA_BASE_URL = "http://localhost:11434/v1"
 
@@ -23,10 +22,10 @@ Links (some might be relative links):
     user_prompt += "\n".join(links)
     return user_prompt
 
-def select_relevant_links(url):
+def select_relevant_links(model, url):
     #select relevant links for the url using the model
     response = ollama.chat.completions.create(
-        model="llama3.2",
+        model=model,
         reasoning_effort="none",
         messages=[
             {"role": "system", "content": link_system_prompts},
@@ -39,9 +38,9 @@ def select_relevant_links(url):
     print(f"found {len(links['links'])} relevant links")
     return links
 
-def fetch_page_and_all_relevant_links(url):
+def fetch_page_and_all_relevant_links(model, url):
     contents = fetch_website_contents(url)
-    links = select_relevant_links(url)
+    links = select_relevant_links(model, url)
 
     result = f'LANDING PAGE: \n\n{contents}\nRELEVANT LINKS:\n'
     for link in links['links']:
@@ -54,23 +53,23 @@ def fetch_page_and_all_relevant_links(url):
         continue
     return result
 
-def get_brochure_user_prompt(company_name, url):
+def get_brochure_user_prompt(model, company_name, url):
     user_prompt = f"""
 You are looking at a company called: {company_name}
 Here are the contents of its landing page and other relevant pages;
 use this information to build a short brochure of the company in markdown without code blocks.\n\n
 """
-    user_prompt+= fetch_page_and_all_relevant_links(url)
+    user_prompt+= fetch_page_and_all_relevant_links(model, url)
     user_prompt= user_prompt[:5000]
     return user_prompt
 
-def stream_brochure(company_name, url):
+def stream_brochure(company_name, url, model):
     stream = ollama.chat.completions.create(
-        model="llama3.2",
+        model=model,
         reasoning_effort="none",
         messages=[
             {"role": "system", "content": brochure_system_prompt},
-            {"role": "user", "content": get_brochure_user_prompt(company_name, url)}
+            {"role": "user", "content": get_brochure_user_prompt(model, company_name, url)}
         ],
         stream= True
     )
@@ -79,12 +78,13 @@ def stream_brochure(company_name, url):
     for chunk in stream:
         content = chunk.choices[0].delta.content or ''
         response += content
-        print(content, end='', flush=True)
-    print()
+        yield response
+        
+    
 
-    filename = f"{company_name.lower().replace(' ', "_")}_brochure.md"
+    filename = f"{company_name.lower().replace(' ', '_')}_brochure.md"
 
     with open(filename, "w", encoding="utf-8") as file:
         file.write(response)
     print(f"\nBrochure saved as {filename}")
-stream_brochure("HuggingFace", "https://huggingface.co")
+ 
