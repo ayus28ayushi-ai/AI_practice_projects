@@ -33,17 +33,19 @@ tools = [
 
 # function to handle all the tool calling 
 def handle_tool_call(message):
-    tool_call = message.tool_calls[0]
-    if tool_call.function.name == "get_ticket_price":
-        argument = json.loads(tool_call.function.arguments)
-        city = argument.get('destination_city')
-        if not city:
-            price_details="Please provide a valid destination city"
-        else:
-            price_details = get_ticket_price(city)
-        response = {
-            "role":"tool",
-            "content": price_details,
-            "tool_call_id": tool_call.id
-        }
-    return response
+    responses = []
+
+    for tool_call in message.tool_calls:
+        if tool_call.function.name == "get_ticket_price":
+            argument = json.loads(tool_call.function.arguments)
+            city = argument.get('destination_city')
+            if not city:
+                price_details="Please provide a valid destination city"
+            else:
+                price_details = get_ticket_price(city)
+            responses.append( {
+                "role":"tool",
+                "content": price_details,
+                "tool_call_id": tool_call.id
+            })
+    return responses

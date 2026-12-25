@@ -14,15 +14,17 @@ def chat(message, history):
     )
 
     if response.choices[0].finish_reason == "tool_calls":
-        message = response.choices[0].message
-        response = handle_tool_call(message)
-        messages.append(message)
-        messages.append(response)
+        assistant_message = response.choices[0].message
+        response = handle_tool_call(assistant_message)
+        messages.append(assistant_message)
+        messages.extend(response)
+
         response = ollama.chat.completions.create(
             model="llama3.2",
             reasoning_effort="none",
             messages=messages
         )
+
     return response.choices[0].message.content
 
 gr.ChatInterface(fn=chat).launch(inbrowser=True)
